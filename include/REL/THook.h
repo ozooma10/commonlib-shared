@@ -171,13 +171,13 @@ namespace REL
 							m_type = EHookType::CALL6;
 							m_size = sizeof(ASM::CALL6);
 							m_sizeTrampoline = sizeof(std::uintptr_t);
-							m_functionOld = ASM::CALL6::TARGET(m_address);
+							m_functionOld = ASM::CALL6::DESTINATION(m_address);
 						} break;
 						case 0x25: {
 							m_type = EHookType::JMP6;
 							m_size = sizeof(ASM::JMP6);
 							m_sizeTrampoline = sizeof(std::uintptr_t);
-							m_functionOld = ASM::JMP6::TARGET(m_address);
+							m_functionOld = ASM::JMP6::DESTINATION(m_address);
 						} break;
 					}
 				} break;

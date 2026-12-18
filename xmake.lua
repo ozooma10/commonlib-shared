@@ -41,6 +41,16 @@ end)
 -- add packages
 add_requires("spdlog v1.16.0", { configs = { header_only = false, wchar = true, std_format = true } })
 
+if os.scriptdir() == os.projectdir() then
+    target("rel-tests", function()
+        set_kind("binary")
+        set_default(false)
+        add_deps("commonlib-shared")
+        add_files("tests/**.cpp")
+        add_tests("default")
+    end)
+end
+
 -- add config packages
 if has_config("commonlib_ini") then add_requires("simpleini v4.25") end
 if has_config("commonlib_json") then add_requires("glaze v7.0.0") end

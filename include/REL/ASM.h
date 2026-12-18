@@ -54,6 +54,14 @@ namespace REL::ASM
 			return reinterpret_cast<std::uintptr_t>(address);
 		}
 
+		// TARGET is the RIP-relative pointer slot. It may be unaligned (e.g. JMP14).
+		static std::uintptr_t DESTINATION(const std::uintptr_t address)
+		{
+			std::uintptr_t destination;
+			std::memcpy(&destination, reinterpret_cast<const void*>(TARGET(address)), sizeof(destination));
+			return destination;
+		}
+
 		std::uint8_t op{ 0xFF };  // 0
 		std::uint8_t rm{ RM };    // 1
 		std::int32_t disp;        // 2

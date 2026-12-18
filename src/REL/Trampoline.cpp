@@ -166,7 +166,7 @@ namespace REL
 
 	std::uintptr_t Trampoline::write_call6(const std::uintptr_t a_src, const std::uintptr_t a_dst)
 	{
-		const auto original = ASM::CALL6::TARGET(a_src);
+		const auto original = ASM::CALL6::DESTINATION(a_src);
 		ASM::CALL6 assembly(a_src, allocate_branch6(a_dst));
 		REL::WriteSafeData(a_src, assembly);
 		return original;
@@ -182,7 +182,7 @@ namespace REL
 
 	std::uintptr_t Trampoline::write_jmp6(const std::uintptr_t a_src, const std::uintptr_t a_dst)
 	{
-		const auto original = ASM::JMP6::TARGET(a_src);
+		const auto original = ASM::JMP6::DESTINATION(a_src);
 		ASM::JMP6  assembly(a_src, allocate_branch6(a_dst));
 		REL::WriteSafeData(a_src, assembly);
 		return original;

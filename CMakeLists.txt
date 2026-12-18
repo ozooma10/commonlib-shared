@@ -13,6 +13,15 @@ project(
 
 include(GNUInstallDirs)
 
+if(PROJECT_IS_TOP_LEVEL)
+    include(CTest)
+    if(BUILD_TESTING)
+        add_executable(rel-tests tests/Hooks.cpp)
+        target_link_libraries(rel-tests PRIVATE commonlib-shared)
+        add_test(NAME rel-tests COMMAND rel-tests)
+    endif()
+endif()
+
 if("${PROJECT_SOURCE_DIR}" STREQUAL "${PROJECT_BINARY_DIR}")
 	message(FATAL_ERROR "in-source builds are not allowed")
 endif()
