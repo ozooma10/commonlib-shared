@@ -10,6 +10,11 @@ namespace Xbyak
 }
 #endif
 
+namespace REL::detail
+{
+	struct EntryInstaller;
+}
+
 namespace REL
 {
 	class Trampoline
@@ -114,6 +119,8 @@ namespace REL
 		std::uintptr_t allocate_branch6(const std::uintptr_t a_dst);
 
 	private:
+		friend struct detail::EntryInstaller;
+
 		void release();
 		void stats() const;
 

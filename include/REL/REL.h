@@ -11,6 +11,7 @@
 #include "REL/Offset2ID.h"
 #include "REL/Pattern.h"
 #include "REL/Relocation.h"
+#include "REL/TEntryHook.h"
 #include "REL/THook.h"
 #include "REL/Trampoline.h"
 #include "REL/Utility.h"

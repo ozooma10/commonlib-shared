@@ -28,6 +28,8 @@ namespace REX::W32
 	inline constexpr auto PAGE_EXECUTE{ 0x00000010u };
 	inline constexpr auto PAGE_EXECUTE_READ{ 0x00000020u };
 	inline constexpr auto PAGE_EXECUTE_READWRITE{ 0x00000040u };
+	inline constexpr auto PAGE_EXECUTE_WRITECOPY{ 0x00000080u };
+	inline constexpr auto PAGE_GUARD{ 0x00000100u };
 
 	// memory section
 	inline constexpr auto SECTION_QUERY{ 0x00000001 };

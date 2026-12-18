@@ -11,6 +11,7 @@ set(SOURCES
 	include/REL/Pattern.h
 	include/REL/REL.h
 	include/REL/Relocation.h
+	include/REL/TEntryHook.h
 	include/REL/THook.h
 	include/REL/Trampoline.h
 	include/REL/Utility.h
@@ -105,6 +106,7 @@ set(SOURCES
 	src/REL/IAT.cpp
 	src/REL/IDDB.cpp
 	src/REL/Offset2ID.cpp
+	src/REL/TEntryHook.cpp
 	src/REL/Trampoline.cpp
 	src/REL/Utility.cpp
 	src/REL/Version.cpp
